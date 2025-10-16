@@ -16,5 +16,8 @@ export class ShoppingListComponent implements OnInit {
 
   ngOnInit(): void {
   }
+  onaddedShopping(data: Ingredient){
+    this.ingredients.push(data);
+  }
 
 }

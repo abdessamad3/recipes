@@ -6,5 +6,8 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'recipes';
+  value ?: string ='Recipes';
+  getValue(n: string){
+    this.value = n
+  }
 }

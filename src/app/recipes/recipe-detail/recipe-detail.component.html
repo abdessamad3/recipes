@@ -18,8 +18,17 @@
   </div>
 </div>
 <div class="row">
-  <div class="col-xs-12">
-    Description
+  <div class="col-xs-12" *ngIf="dataElDetail">
+  <div class="card" >
+  <img [src]="dataElDetail.imagePath" class="card-img-top"  height="200px" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{dataElDetail.name}}</h5>
+    <p class="card-text">{{dataElDetail.desc}}</p>
+  </div>
+</div>
+
+
+
   </div>
 </div>
 <div class="row">
