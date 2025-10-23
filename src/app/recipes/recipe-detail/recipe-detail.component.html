@@ -3,9 +3,26 @@
     <h1>Recipe Name</h1>
   </div>
 </div>
+
+<div class="row">
+  <div class="col-xs-12" *ngIf="dataElDetail">
+    <div class="card">
+      <img
+        [src]="dataElDetail.imagePath"
+        class="card-img-top"
+        height="200px"
+        alt="..."
+      />
+      <div class="card-body">
+        <h5 class="card-title">{{ dataElDetail.name }}</h5>
+        <p class="card-text">{{ dataElDetail.desc }}</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="row">
   <div class="col-xs-12">
-    <div class="btn-group">
+    <div appDropdown class="btn-group">
       <button type="button" class="btn btn-primary dropdown-toggle">
         Manage Recipe <span class="caret"></span>
       </button>
@@ -18,21 +35,5 @@
   </div>
 </div>
 <div class="row">
-  <div class="col-xs-12" *ngIf="dataElDetail">
-  <div class="card" >
-  <img [src]="dataElDetail.imagePath" class="card-img-top"  height="200px" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">{{dataElDetail.name}}</h5>
-    <p class="card-text">{{dataElDetail.desc}}</p>
-  </div>
-</div>
-
-
-
-  </div>
-</div>
-<div class="row">
-  <div class="col-xs-12">
-    Ingredients
-  </div>
+  <div class="col-xs-12">Ingredients</div>
 </div>
