@@ -1,3 +1,4 @@
+import { RecipesService } from './../../recipes.service';
 import { Recipe } from './recipes.model';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
@@ -7,15 +8,14 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
   styleUrls: ['./recipe-item.component.scss']
 })
 export class RecipeItemComponent implements OnInit {
-  @Output() recipePaced = new EventEmitter<void>();
   @Input() recipeItem?: Recipe;
 
-  constructor() { }
+  constructor(private recipesService : RecipesService) { }
 
   ngOnInit(): void {
   }
 
   onPassRecipe(){
-    this.recipePaced.emit();
+    this.recipesService.selectedRecipe.emit(this.recipeItem);
   }
 }

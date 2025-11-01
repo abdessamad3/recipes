@@ -1,3 +1,4 @@
+import { RecipesService } from './../recipes.service';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { Recipe } from './recipe-item/recipes.model';
 
@@ -9,14 +10,12 @@ import { Recipe } from './recipe-item/recipes.model';
 export class RecipeListComponent implements OnInit {
   @Output()recipeMain = new EventEmitter<Recipe>();
 
-    recipes : Recipe[] = [
-    new Recipe('omlete with cheese', '10/02/2025', 'https://images.pexels.com/photos/1109197/pexels-photo-1109197.jpeg?_gl=1*g1zxt2*_ga*MTA0ODQwMTExMC4xNzU4NjMxNjk5*_ga_8JE65Q40S6*czE3NTg2MzE2OTkkbzEkZzAkdDE3NTg2MzE2OTkkajYwJGwwJGgw'),
-    new Recipe('logo', '20/05/2025', 'https://i.ytimg.com/vi/Wsza_3iiwYM/maxresdefault.jpg')
-  ];
+    recipes : Recipe[];
 
-  constructor() { }
+  constructor( private recipesService : RecipesService) { }
 
   ngOnInit(): void {
+    this.recipes = this.recipesService.getRecipes();
   }
 
   recipeRecivedList(recipeData: Recipe){

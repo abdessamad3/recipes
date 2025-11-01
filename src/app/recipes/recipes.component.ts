@@ -1,3 +1,4 @@
+import { RecipesService } from './recipes.service';
 import { Component, OnInit, Output } from '@angular/core';
 import { Recipe } from './recipe-list/recipe-item/recipes.model';
 
@@ -7,16 +8,15 @@ import { Recipe } from './recipe-list/recipe-item/recipes.model';
   styleUrls: ['./recipes.component.scss']
 })
 export class RecipesComponent implements OnInit {
-  @Output()dataRecipe? : Recipe;
+  dataRecipe? : Recipe;
 
-  constructor() { }
+  constructor(private recipesService : RecipesService) { }
 
   ngOnInit(): void {
+    this.recipesService.selectedRecipe.subscribe((recipe: Recipe)=>{
+      this.dataRecipe = recipe
+    })
   }
 
-  //   onPassedrecipe(DataToDetail : Recipe){
-  //   this.dataRecipe = DataToDetail;
-  //   console.log(this.dataRecipe);
-  // }
 
 }
